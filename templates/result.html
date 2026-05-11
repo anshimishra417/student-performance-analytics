@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Result - Student Performance</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #81ecec, #74b9ff);
+      color: #2d3436;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      color: #2d3436;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 25px;
+      border-radius: 15px;
+      width: 80%;
+      max-width: 600px;
+      margin: 20px auto;
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #636e72;
+      text-align: center;
+    }
+    th {
+      background-color: #0984e3;
+      color: #fff;
+    }
+    img {
+      margin-top: 15px;
+      border-radius: 10px;
+      box-shadow: 0px 2px 8px rgba(0,0,0,0.3);
+    }
+    .btn {
+      display: inline-block;
+      margin: 15px 8px;
+      padding: 10px 20px;
+      background-color: #6c5ce7;
+      color: white;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background-color: #a29bfe;
+    }
+  </style>
+</head>
+<body>
+  <h1>Performance Result 🎓</h1>
+
+  <div class="card">
+    <h2>Analysis</h2>
+    <p><b>Performance:</b> {{ record['performance'] }}</p>
+    <p><b>Suggestion:</b> {{ record['suggestion'] }}</p>
+
+    <h3>Your Performance Chart:</h3>
+    <img src="data:image/png;base64,{{ image_data }}" alt="Performance Graph" width="400">
+
+    <h3>Weekly Study Timetable:</h3>
+    <table>
+      <tr><th>Day</th><th>Time</th><th>Subject</th></tr>
+      {% for day, sessions in timetable %}
+        {% for time, subject in sessions %}
+          <tr>
+            <td>{{ day }}</td>
+            <td>{{ time }}</td>
+            <td>{{ subject }}</td>
+          </tr>
+        {% endfor %}
+      {% endfor %}
+    </table>
+
+    <h3>Previous Records:</h3>
+    <table>
+      <tr><th>Sub1</th><th>Sub2</th><th>Sub3</th><th>Hours</th><th>Performance</th></tr>
+      {% for r in all_records %}
+        <tr>
+          <td>{{ r['subject1'] }}</td>
+          <td>{{ r['subject2'] }}</td>
+          <td>{{ r['subject3'] }}</td>
+          <td>{{ r['study_hours'] }}</td>
+          <td>{{ r['performance'] }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+
+    <div>
+      <a href="/dashboard" class="btn">Back</a>
+      <a href="/feedback" class="btn">Give Feedback</a>
+      <a href="/logout" class="btn">Logout</a>
+    </div>
+  </div>
+</body>
+</html>

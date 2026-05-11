@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Performance Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <div class="max-w-2xl mx-auto bg-white p-6 mt-10 rounded-xl shadow-lg">
+        <h1 class="text-2xl font-bold mb-4 text-center">Student Performance Predictor</h1>
+        <form action="/predict" method="post" class="space-y-4">
+            <input name="name" placeholder="Enter Student Name" required class="border p-2 w-full rounded">
+
+            <input name="subject1" type="number" placeholder="Marks in Subject 1" min="0" max="100" required class="border p-2 w-full rounded">
+            <input name="subject2" type="number" placeholder="Marks in Subject 2" min="0" max="100" required class="border p-2 w-full rounded">
+            <input name="subject3" type="number" placeholder="Marks in Subject 3" min="0" max="100" required class="border p-2 w-full rounded">
+            <input name="study_hours" type="number" step="0.1" placeholder="Daily Study Hours" required class="border p-2 w-full rounded">
+
+            <button type="submit" class="w-full bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Predict</button>
+        </form>
+
+        <div class="flex justify-between mt-6">
+            <a href="/records" class="text-blue-600 hover:underline">View Records</a>
+            <a href="/timetable" class="text-blue-600 hover:underline">View Timetable</a>
+        </div>
+    </div>
+</body>
+</html>
+
+

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Student Performance</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #74b9ff, #a29bfe);
+      color: #fff;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      color: #fff;
+    }
+    form {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 25px;
+      border-radius: 15px;
+      width: 350px;
+      margin: 30px auto;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      margin-top: 5px;
+      text-align: center;
+      font-size: 1rem;
+    }
+    button {
+      background-color: #0984e3;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 15px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #74b9ff;
+    }
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    .nav a {
+      color: #fff;
+      background-color: #6c5ce7;
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+    .nav a:hover {
+      background-color: #a29bfe;
+    }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/feedback">Feedback</a>
+    <a href="/logout">Logout</a>
+  </div>
+
+  <h1>Welcome, {{ username }} 👋</h1>
+  <p>Enter your marks and study hours below:</p>
+
+  <form method="POST" action="/dashboard">
+    <label>Subject 1 Marks:</label>
+    <input type="number" name="subject1" min="0" max="100" required />
+
+    <label>Subject 2 Marks:</label>
+    <input type="number" name="subject2" min="0" max="100" required />
+
+    <label>Subject 3 Marks:</label>
+    <input type="number" name="subject3" min="0" max="100" required />
+
+    <label>Study Hours per Day:</label>
+    <input type="number" name="study_hours" step="0.1" min="0" required />
+
+    <button type="submit">Predict Performance</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Feedback Result</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #81ecec, #a29bfe);
+      text-align: center;
+      padding: 40px;
+      color: #2d3436;
+    }
+    .card {
+      background: white;
+      display: inline-block;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+    a {
+      color: white;
+      text-decoration: none;
+      background: #6c5ce7;
+      padding: 10px 20px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Feedback Sentiment Result 🎯</h2>
+    <p><b>Sentiment:</b> {{ sentiment }}</p>
+    <a href="/dashboard">Back to Dashboard</a>
+  </div>
+</body>
+</html>

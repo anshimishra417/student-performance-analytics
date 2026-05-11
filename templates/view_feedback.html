@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Feedback</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-r from-yellow-50 to-orange-100 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-4xl">
+        <h2 class="text-2xl font-bold text-center text-orange-600 mb-6">📄 Student Feedback Overview</h2>
+
+        <table class="min-w-full border-collapse border border-gray-200">
+            <thead class="bg-orange-200">
+                <tr>
+                    <th class="border border-gray-300 px-4 py-2">Name</th>
+                    <th class="border border-gray-300 px-4 py-2">Feedback</th>
+                    <th class="border border-gray-300 px-4 py-2">Sentiment</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for f in feedbacks %}
+                <tr class="hover:bg-orange-50">
+                    <td class="border border-gray-300 px-4 py-2 text-center">{{ f[0] }}</td>
+                    <td class="border border-gray-300 px-4 py-2">{{ f[1] }}</td>
+                    <td class="border border-gray-300 px-4 py-2 text-center">{{ f[2] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="text-center mt-6">
+            <a href="/" class="text-orange-500 hover:underline">🏠 Back to Dashboard</a>
+        </div>
+    </div>
+
+</body>
+</html>
